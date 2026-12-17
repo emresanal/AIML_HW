@@ -21,3 +21,9 @@ data/extracted/*
 # OS
 .DS_Store
 Thumbs.db
+
+# Files
+*.png
+*.jpg
+*.pdf
+
