@@ -2,7 +2,11 @@
 
 ### Objective
 
+Have a working UI to upload documents and send prompts.
+
 ### Alternatives Considered
+
+For the first implementation the documents will be stored locally for ease of testing and debugging. Later on moving on to RAM storage is possible to avoid clutter. 
 
 ### Decisions and Rationale
 

@@ -1,7 +1,23 @@
-.venv/
+# Python
 __pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables and API keys
 .env
-data/uploads/
+
+# Application data
+data/uploaded/*
+data/extracted/*
+
+# Test artifacts
 .pytest_cache/
-.idea/
+
+# IDE
 .vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
