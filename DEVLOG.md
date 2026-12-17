@@ -2,7 +2,17 @@
 
 ### Objective
 
-Have a working UI to upload documents and send prompts.
+## Have a working UI to upload documents and send prompts.
+
+- Runs on local browser
+- Chat and document upload has seperate areas
+- PDF, JPG, and PNG can be selected as uploadable file types
+- REjects unsupported doc types
+- Uploaded files are saved in data/uploaded
+- Files remain intact after upload
+- User is informed of success and failures
+- Duplicate file names are handled
+- File folders are created automatically if needed. 
 
 ### Alternatives Considered
 
