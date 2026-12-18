@@ -1,5 +1,7 @@
 import streamlit as st
 from src import document_manager
+from src import pdf_parser
+from src import image_parser
 
 
 # Helper functions
@@ -79,12 +81,39 @@ with right_column:
     )
     
     if st.button("Upload", disabled=not uploaded_files):
+        uploaded_count = 0
+        parsed_count = 0
+
         for file in uploaded_files:
             # Save document
-            file_path = document_manager.save_document(file.name, file.getvalue())
-            st.write(file_path)
-            # Parse document (future implementation)
-        assistant_says(str(len(uploaded_files)) + " documents uploaded.")
+            try:
+                file_path = document_manager.save_document(
+                    file.name,
+                    file.getvalue()
+                )
+
+                #st.write(file_path)
+                uploaded_count = uploaded_count + 1
+
+                # Parse document
+                extension = file_path.suffix.lower()
+
+                if file_path.suffix.lower() == ".pdf":
+                    parsed_document = pdf_parser.parse_pdf(file_path)
+
+                elif extension in [".jpg", ".jpeg", ".png"]:
+                    parsed_document = image_parser.parse_image(file_path)
+                    
+                else:
+                    raise ValueError(f"Unsupported file type: {extension}")
+
+                document_manager.save_extracted_data(parsed_document)
+                parsed_count = parsed_count + 1
+
+            except Exception as e:
+                st.error(f"Failed to process {file.name}: {e}")
+            
+        st.success(str(uploaded_count) + " documents uploaded, " + str(parsed_count) + " documents parsed.")
 
     with st.expander("Manage Documents"):
         st.write("No documents available.")
