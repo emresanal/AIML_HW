@@ -2,6 +2,7 @@ import streamlit as st
 from src import document_manager
 from src import pdf_parser
 from src import image_parser
+from src import chunker
 
 
 # Helper functions
@@ -98,7 +99,7 @@ with right_column:
                 # Parse document
                 extension = file_path.suffix.lower()
 
-                if file_path.suffix.lower() == ".pdf":
+                if extension == ".pdf":
                     parsed_document = pdf_parser.parse_pdf(file_path)
 
                 elif extension in [".jpg", ".jpeg", ".png"]:
@@ -107,7 +108,12 @@ with right_column:
                 else:
                     raise ValueError(f"Unsupported file type: {extension}")
 
-                document_manager.save_extracted_data(parsed_document)
+                document_manager.save_extracted_data(file_path.name, parsed_document)
+
+                chunks = chunker.chunk_document(parsed_document)
+
+                document_manager.save_chunks(file_path.name, chunks)
+
                 parsed_count = parsed_count + 1
 
             except Exception as e:

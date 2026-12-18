@@ -10,6 +10,7 @@ venv/
 # Application data
 data/uploaded/*
 data/extracted/*
+data/extracted_chunks/*
 
 # Test artifacts
 .pytest_cache/
