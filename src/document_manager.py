@@ -1,10 +1,12 @@
 from pathlib import Path
 import json
+import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 UPLOAD_DIR = PROJECT_ROOT / "data" / "uploaded"
 EXTRACT_DIR = PROJECT_ROOT / "data" / "extracted"
 EXTRACT_CHUNK_DIR = PROJECT_ROOT / "data" / "extracted_chunks"
+EMBEDDINGS_DIR = PROJECT_ROOT / "data" / "embeddings"
 
 def save_document(filename: str, content: bytes) -> Path:
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
@@ -34,5 +36,15 @@ def save_chunks(filename: str, chunks: list[dict]) -> Path:
 
     with open(file_path, "w", encoding="utf-8") as f:
         json.dump(chunks, f, ensure_ascii=False, indent=4)
+
+    return file_path
+
+def save_embeddings(filename: str, embeds: np.ndarray) -> Path:
+    EMBEDDINGS_DIR.mkdir(parents=True, exist_ok=True)
+
+    filename = Path(filename).name
+    file_path = EMBEDDINGS_DIR / f"{filename}_embeddings.npy"
+
+    np.save(file_path, embeds)
 
     return file_path

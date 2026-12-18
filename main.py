@@ -3,6 +3,9 @@ from src import document_manager
 from src import pdf_parser
 from src import image_parser
 from src import chunker
+from src import embedding
+from src import retriever
+import numpy as np
 
 
 # Helper functions
@@ -62,9 +65,31 @@ with left_column:
 
         user_says(question)
 
-        response = "Your question has been received."
+        try:
+            with st.spinner("Searching documents..."):
+                all_chunks, all_embeddings = retriever.load_index()
 
-        assistant_says(response)
+                results = retriever.retrieve(
+                    question,
+                    all_chunks,
+                    all_embeddings,
+                    top_k=3
+                )
+
+            if not results:
+                assistant_says("No documents available for retrieval.")
+
+            else:
+                for result in results:
+                    assistant_says(
+                        f"Source: {result['filename']}\n\n"
+                        f"Page: {result['page_number']}\n\n"
+                        f"Similarity: {result['score']:.4f}\n\n"
+                        f"{result['text']}"
+                    )
+
+        except Exception as e:
+            st.error(f"Retrieval failed: {e}")
 
     with chat_box:
         render_messages()
@@ -111,8 +136,10 @@ with right_column:
                 document_manager.save_extracted_data(file_path.name, parsed_document)
 
                 chunks = chunker.chunk_document(parsed_document)
-
                 document_manager.save_chunks(file_path.name, chunks)
+
+                embeddings = embedding.embed_chunks(chunks)
+                document_manager.save_embeddings(file_path.name, embeddings)
 
                 parsed_count = parsed_count + 1
 
