@@ -4,16 +4,28 @@ __pycache__/
 .venv/
 venv/
 
-# Environment variables and API keys
+# Environment variables and credentials
 .env
+.streamlit/secrets.toml
 
-# Application data
+# Runtime data
 data/uploaded/*
 data/extracted/*
 data/extracted_chunks/*
+data/embeddings/*
+data/index/*
 
-# Test artifacts
+# Keep directory structure
+!data/uploaded/.gitkeep
+!data/extracted/.gitkeep
+!data/extracted_chunks/.gitkeep
+!data/embeddings/.gitkeep
+!data/index/.gitkeep
+
+# Testing
 .pytest_cache/
+.coverage
+htmlcov/
 
 # IDE
 .vscode/
