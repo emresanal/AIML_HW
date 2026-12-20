@@ -1,10 +1,5 @@
 import streamlit as st
-from src import document_manager
-from src import pdf_parser
-from src import image_parser
-from src import chunker
-from src import embedding
-from src import retriever
+from src import document_manager,pdf_parser,image_parser,chunker,embedding,retriever,rag_pipeline
 import numpy as np
 
 
@@ -62,34 +57,16 @@ with left_column:
 
     if prompt and prompt.strip():
         question = prompt.strip()
-
         user_says(question)
 
         try:
-            with st.spinner("Searching documents..."):
-                all_chunks, all_embeddings = retriever.load_index()
+            with st.spinner("Analyzing documents..."):
+                response = rag_pipeline.answer_question(question)
 
-                results = retriever.retrieve(
-                    question,
-                    all_chunks,
-                    all_embeddings,
-                    top_k=3
-                )
-
-            if not results:
-                assistant_says("No documents available for retrieval.")
-
-            else:
-                for result in results:
-                    assistant_says(
-                        f"Source: {result['filename']}\n\n"
-                        f"Page: {result['page_number']}\n\n"
-                        f"Similarity: {result['score']:.4f}\n\n"
-                        f"{result['text']}"
-                    )
+            assistant_says(response)
 
         except Exception as e:
-            st.error(f"Retrieval failed: {e}")
+            st.error(f"Failed to generate response: {e}")
 
     with chat_box:
         render_messages()
