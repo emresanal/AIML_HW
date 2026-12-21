@@ -48,3 +48,17 @@ def save_embeddings(filename: str, embeds: np.ndarray) -> Path:
     np.save(file_path, embeds)
 
     return file_path
+
+def delete_all_documents() -> None:
+    directories = [
+        UPLOAD_DIR,
+        EXTRACT_DIR,
+        EXTRACT_CHUNK_DIR,
+        EMBEDDINGS_DIR
+    ]
+
+    for directory in directories:
+        if directory.exists():
+            for file_path in directory.iterdir():
+                if file_path.is_file():
+                    file_path.unlink()

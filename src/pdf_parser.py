@@ -2,6 +2,7 @@ import pymupdf
 from pathlib import Path
 from PIL import Image
 from src import ocr
+from typing import cast
 
 def parse_pdf(file_path: Path) -> dict:
     with pymupdf.open(file_path) as document:
@@ -12,19 +13,27 @@ def parse_pdf(file_path: Path) -> dict:
             "pages": []
             }
         
-        for page in document:
-            text = page.get_text()
+        for page_no, page in enumerate(document, start=1):
+            text = cast(str, page.get_text("text"))
+
+            if not isinstance(text, str):
+                raise TypeError("PDF extraction did not return a string.")
 
             if not text.strip():
                 # OCR extraction
                 pixmap = page.get_pixmap(dpi=300)
-                image = Image.frombytes("RGB",(pixmap.width, pixmap.height), pixmap.samples)
+                image = Image.frombytes(
+                    "RGB",
+                    (pixmap.width, pixmap.height),
+                    pixmap.samples
+                )
+
                 text = ocr.extract_text(image)
                 extraction_method = "ocr"
+
             else:
                 extraction_method = "native"
 
-            page_no = page.number + 1
             data["pages"].append({
                 "page_number": page_no,
                 "extraction_method": extraction_method,

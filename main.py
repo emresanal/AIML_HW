@@ -1,6 +1,5 @@
 import streamlit as st
-from src import document_manager,pdf_parser,image_parser,chunker,embedding,retriever,rag_pipeline
-import numpy as np
+from src import ingestion, rag_pipeline, document_manager
 
 
 # Helper functions
@@ -84,46 +83,32 @@ with right_column:
     )
     
     if st.button("Upload", disabled=not uploaded_files):
-        uploaded_count = 0
-        parsed_count = 0
+        processed_count = 0
 
         for file in uploaded_files:
-            # Save document
             try:
-                file_path = document_manager.save_document(
-                    file.name,
-                    file.getvalue()
-                )
+                with st.spinner(f"Processing {file.name}..."):
+                    ingestion.ingest_document(
+                        file.name,
+                        file.getvalue()
+                    )
 
-                #st.write(file_path)
-                uploaded_count = uploaded_count + 1
-
-                # Parse document
-                extension = file_path.suffix.lower()
-
-                if extension == ".pdf":
-                    parsed_document = pdf_parser.parse_pdf(file_path)
-
-                elif extension in [".jpg", ".jpeg", ".png"]:
-                    parsed_document = image_parser.parse_image(file_path)
-                    
-                else:
-                    raise ValueError(f"Unsupported file type: {extension}")
-
-                document_manager.save_extracted_data(file_path.name, parsed_document)
-
-                chunks = chunker.chunk_document(parsed_document)
-                document_manager.save_chunks(file_path.name, chunks)
-
-                embeddings = embedding.embed_chunks(chunks)
-                document_manager.save_embeddings(file_path.name, embeddings)
-
-                parsed_count = parsed_count + 1
+                processed_count += 1
 
             except Exception as e:
                 st.error(f"Failed to process {file.name}: {e}")
-            
-        st.success(str(uploaded_count) + " documents uploaded, " + str(parsed_count) + " documents parsed.")
+
+        st.success(
+            f"{processed_count}/{len(uploaded_files)} documents processed."
+        )
 
     with st.expander("Manage Documents"):
-        st.write("No documents available.")
+        confirm_delete = st.checkbox("Confirm deletion of all documents")
+
+        if st.button("Delete All Documents", disabled=not confirm_delete):
+            try:
+                document_manager.delete_all_documents()
+                st.success("All documents deleted.")
+
+            except Exception as e:
+                st.error(f"Failed to delete documents: {e}")
