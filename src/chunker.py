@@ -6,6 +6,8 @@ def chunk_document(
     chunk_size: int = config.CHUNK_SIZE,
     overlap: int = config.CHUNK_OVERLAP
 ) -> list[dict]:
+
+    chunks = []
     
     for page in document["pages"]:
         chunk_no = 0

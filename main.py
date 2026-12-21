@@ -124,6 +124,7 @@ with right_column:
 
             except Exception as e:
                 st.error(f"Failed to process {file.name}: {e}")
+                st.exception(e)
 
         st.success(
             f"{processed_count}/{len(uploaded_files)} documents processed."

@@ -51,4 +51,18 @@ def answer_question(
 
     context = build_context(results)
 
+    print("\n========== DEBUG ==========")
+    print(f"Question: {question}")
+
+    for result in results:
+        print(
+            f"File: {result['filename']} | "
+            f"Page: {result['page_number']} | "
+            f"Score: {result.get('score')} | "
+            f"Rerank Score: {result.get('rerank_score')}"
+        )
+
+    print(f"\nContext:\n{context}")
+    print("===========================\n")
+
     return llm.generate_response(question, context)
