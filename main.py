@@ -1,5 +1,5 @@
 import streamlit as st
-from src import ingestion, rag_pipeline, document_manager
+from src import ingestion, rag_pipeline, document_manager, config
 
 
 # Helper functions
@@ -44,6 +44,28 @@ if "messages" not in st.session_state:
 
 left_column, right_column = st.columns([2, 1])
 
+with st.sidebar:
+    st.header("Retrieval Settings")
+
+    use_reranking = st.toggle(
+        "Enable Reranking",
+        value=config.USE_RERANKING
+    )
+
+    top_k = st.slider(
+        "Top-K",
+        min_value=1,
+        max_value=10,
+        value=config.TOP_K
+    )
+
+    rerank_candidates = st.slider(
+        "Reranking Candidates",
+        min_value=10,
+        max_value=30,
+        value=config.RERANK_CANDIDATES,
+        disabled=not use_reranking
+    )
 
 # Chat interface
 
@@ -60,7 +82,12 @@ with left_column:
 
         try:
             with st.spinner("Analyzing documents..."):
-                response = rag_pipeline.answer_question(question)
+                response = rag_pipeline.answer_question(
+                    question,
+                    top_k=top_k,
+                    use_reranking=use_reranking,
+                    rerank_candidates=rerank_candidates
+                )
 
             assistant_says(response)
 

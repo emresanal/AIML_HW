@@ -1,6 +1,4 @@
-from src import retriever, llm
-
-TOP_K = 3
+from src import retriever, llm, reranker, config
 
 
 def build_context(results: list[dict]) -> str:
@@ -15,27 +13,42 @@ def build_context(results: list[dict]) -> str:
     return context.strip()
 
 
-def answer_question(question: str, top_k: int = TOP_K) -> str:
+def answer_question(
+    question: str,
+    top_k: int = config.TOP_K,
+    use_reranking: bool = config.USE_RERANKING,
+    rerank_candidates: int = config.RERANK_CANDIDATES
+) -> str:
 
-    # 1. Load existing chunks and embeddings
     chunks, embeddings = retriever.load_index()
 
-    # 2. Retrieve relevant chunks
+    candidate_count = (
+        max(rerank_candidates, top_k)
+        if use_reranking
+        else top_k
+    )
+
+    chunks, embeddings = retriever.load_index()
+
+    candidate_count = max(10, top_k) if use_reranking else top_k
+
     results = retriever.retrieve(
         question,
         chunks,
         embeddings,
-        top_k
+        candidate_count
     )
 
-    # 3. Check if any results are available
     if not results:
         return "No relevant document content found."
 
-    # 4. Construct context from retrieved chunks
+    if use_reranking:
+        results = reranker.rerank(
+            question,
+            results,
+            top_k
+        )
+
     context = build_context(results)
 
-    # 5. Generate answer
-    response = llm.generate_response(question, context)
-
-    return response
+    return llm.generate_response(question, context)

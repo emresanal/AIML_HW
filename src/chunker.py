@@ -1,5 +1,11 @@
-def chunk_document(document: dict, chunk_size: int = 300, overlap: int = 50) -> list[dict]:
-    chunks = []
+from src import config
+
+
+def chunk_document(
+    document: dict,
+    chunk_size: int = config.CHUNK_SIZE,
+    overlap: int = config.CHUNK_OVERLAP
+) -> list[dict]:
     
     for page in document["pages"]:
         chunk_no = 0
