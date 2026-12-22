@@ -40,3 +40,7 @@ Thumbs.db
 *.jpg
 *.pdf
 
+# Test fixtures
+!tests/fixtures/*.pdf
+!tests/fixtures/*.jpg
+
