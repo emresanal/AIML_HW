@@ -1,11 +1,8 @@
-# Chunking
-CHUNK_SIZE = 300
-CHUNK_OVERLAP = 50
+CHUNK_SIZE = 100
+CHUNK_OVERLAP = 17
 
-# Retrieval
-TOP_K = 3
+TOP_K = 5
 
-# Reranking
 USE_RERANKING = False
 RERANK_CANDIDATES = 10
 

@@ -1,0 +1,496 @@
+[
+    {
+        "id": "Q001",
+        "question": "What is the fixed measurement resolution of the ADXL314 in bits?",
+        "expected_answer": "13 bits.",
+        "language": "en",
+        "category": "fact",
+        "answerable": true,
+        "expected_source": "adxl314.pdf",
+        "expected_page": 1,
+        "evidence": [
+            {
+                "filename": "adxl314.pdf",
+                "page_number": 1,
+                "acceptable_pages": [
+                    1,
+                    3
+                ],
+                "text": "Fixed 13-bit output resolution"
+            }
+        ]
+    },
+    {
+        "id": "Q002",
+        "question": "ADXL314 sensörünün TIME_INACT yazmacının ölçek faktörü nedir?",
+        "expected_answer": "1 saniye/LSB.",
+        "language": "tr",
+        "category": "cross_lingual",
+        "answerable": true,
+        "expected_source": "adxl314.pdf",
+        "expected_page": 20,
+        "evidence": [
+            {
+                "filename": "adxl314.pdf",
+                "page_number": 20,
+                "acceptable_pages": [
+                    20
+                ],
+                "text": "The scale factor is 1 sec/LSB."
+            }
+        ]
+    },
+    {
+        "id": "Q003",
+        "question": "On the ADXL314, which bit must be cleared to enter standby mode, and in which register?",
+        "expected_answer": "Bit 3 (MEASURE) of POWER_CTL, address 0x2D.",
+        "language": "en",
+        "category": "register",
+        "answerable": true,
+        "expected_source": "adxl314.pdf",
+        "expected_page": 11,
+        "evidence": [
+            {
+                "filename": "adxl314.pdf",
+                "page_number": 11,
+                "acceptable_pages": [
+                    11,
+                    21
+                ],
+                "text": "clearing the measure bit (Bit 3) in the POWER_CTL register (Address 0x2D)"
+            }
+        ]
+    },
+    {
+        "id": "Q004",
+        "question": "ADXL314 sensöründe OFSX, OFSY ve OFSZ offset yazmaçlarının ölçek faktörü nedir?",
+        "expected_answer": "195 mg/LSB.",
+        "language": "tr",
+        "category": "hard_negative",
+        "answerable": true,
+        "expected_source": "adxl314.pdf",
+        "expected_page": 19,
+        "evidence": [
+            {
+                "filename": "adxl314.pdf",
+                "page_number": 19,
+                "acceptable_pages": [
+                    19
+                ],
+                "text": "a scale factor of 195 mg/LSB."
+            }
+        ]
+    },
+    {
+        "id": "Q005",
+        "question": "What is the stated weight of the ADXL375 device?",
+        "expected_answer": "30 mg.",
+        "language": "en",
+        "category": "fact",
+        "answerable": true,
+        "expected_source": "adxl375.pdf",
+        "expected_page": 3,
+        "evidence": [
+            {
+                "filename": "adxl375.pdf",
+                "page_number": 3,
+                "acceptable_pages": [
+                    3
+                ],
+                "text": "Device Weight 30 mg"
+            }
+        ]
+    },
+    {
+        "id": "Q006",
+        "question": "ADXL375 sensöründe ALT ADDRESS pini GND seviyesine bağlanırsa 7 bit I2C adresi ne olur?",
+        "expected_answer": "0x53.",
+        "language": "tr",
+        "category": "cross_lingual",
+        "answerable": true,
+        "expected_source": "adxl375.pdf",
+        "expected_page": 18,
+        "evidence": [
+            {
+                "filename": "adxl375.pdf",
+                "page_number": 18,
+                "acceptable_pages": [
+                    18
+                ],
+                "text": "An alternate I2C address of 0x53 can be selected by grounding the ALT ADDRESS pin"
+            }
+        ]
+    },
+    {
+        "id": "Q007",
+        "question": "What is the scale factor of the THRESH_SHOCK register on the ADXL375?",
+        "expected_answer": "780 mg/LSB.",
+        "language": "en",
+        "category": "register",
+        "answerable": true,
+        "expected_source": "adxl375.pdf",
+        "expected_page": 21,
+        "evidence": [
+            {
+                "filename": "adxl375.pdf",
+                "page_number": 21,
+                "acceptable_pages": [
+                    21
+                ],
+                "text": "The scale factor is 780 mg/LSB."
+            }
+        ]
+    },
+    {
+        "id": "Q008",
+        "question": "ADXL375 sensörünün belirtilen çalışma sıcaklığı aralığı nedir?",
+        "expected_answer": "−40 °C ile +85 °C.",
+        "language": "tr",
+        "category": "hard_negative",
+        "answerable": true,
+        "expected_source": "adxl375.pdf",
+        "expected_page": 1,
+        "evidence": [
+            {
+                "filename": "adxl375.pdf",
+                "page_number": 1,
+                "acceptable_pages": [
+                    1,
+                    3
+                ],
+                "text": "Wide temperature range: −40°C to +85°C"
+            }
+        ]
+    },
+    {
+        "id": "Q009",
+        "question": "How much SRAM does the STM32C011 family have?",
+        "expected_answer": "6 KB SRAM with parity.",
+        "language": "en",
+        "category": "hard_negative",
+        "answerable": true,
+        "expected_source": "DS_stm32c011d6.pdf",
+        "expected_page": 12,
+        "evidence": [
+            {
+                "filename": "DS_stm32c011d6.pdf",
+                "page_number": 12,
+                "acceptable_pages": [
+                    1,
+                    9,
+                    10,
+                    12
+                ],
+                "text": "6 Kbytes of embedded SRAM with parity"
+            }
+        ]
+    },
+    {
+        "id": "Q010",
+        "question": "STM32C011D6 modelinin flash bellek kapasitesi kaç KB?",
+        "expected_answer": "32 KB.",
+        "language": "tr",
+        "category": "table",
+        "answerable": true,
+        "expected_source": "DS_stm32c011d6.pdf",
+        "expected_page": 9,
+        "evidence": [
+            {
+                "filename": "DS_stm32c011d6.pdf",
+                "page_number": 9,
+                "acceptable_pages": [
+                    9
+                ],
+                "text": "_J4 _J6 _D6 _F4 _F6 Flash memory (Kbyte) 16 32 32 16 32"
+            }
+        ]
+    },
+    {
+        "id": "Q011",
+        "question": "What happens on the STM32C011 if BOOT0 selects main flash but its first location is empty?",
+        "expected_answer": "The flash memory empty checker forces booting from system memory.",
+        "language": "en",
+        "category": "functional",
+        "answerable": true,
+        "expected_source": "DS_stm32c011d6.pdf",
+        "expected_page": 13,
+        "evidence": [
+            {
+                "filename": "DS_stm32c011d6.pdf",
+                "page_number": 13,
+                "acceptable_pages": [
+                    13
+                ],
+                "text": "the flash memory empty checker forces the boot from the system memory."
+            }
+        ]
+    },
+    {
+        "id": "Q012",
+        "question": "STM32C011 SPI çevre biriminde yapılandırılabilir veri çerçevesi kaç bit ile kaç bit arasındadır?",
+        "expected_answer": "4 ile 16 bit.",
+        "language": "tr",
+        "category": "cross_lingual",
+        "answerable": true,
+        "expected_source": "DS_stm32c011d6.pdf",
+        "expected_page": 25,
+        "evidence": [
+            {
+                "filename": "DS_stm32c011d6.pdf",
+                "page_number": 25,
+                "acceptable_pages": [
+                    1,
+                    25
+                ],
+                "text": "The frame size is configurable from 4 bits to 16 bits."
+            }
+        ]
+    },
+    {
+        "id": "Q013",
+        "question": "How much SRAM does the STM32C031 family have?",
+        "expected_answer": "12 KB SRAM with parity.",
+        "language": "en",
+        "category": "hard_negative",
+        "answerable": true,
+        "expected_source": "DS_stm32c031c4.pdf",
+        "expected_page": 13,
+        "evidence": [
+            {
+                "filename": "DS_stm32c031c4.pdf",
+                "page_number": 13,
+                "acceptable_pages": [
+                    1,
+                    9,
+                    11,
+                    13
+                ],
+                "text": "12 Kbytes of embedded SRAM with parity"
+            }
+        ]
+    },
+    {
+        "id": "Q014",
+        "question": "STM32C031C4 modelinin flash bellek kapasitesi kaç KB?",
+        "expected_answer": "16 KB.",
+        "language": "tr",
+        "category": "table",
+        "answerable": true,
+        "expected_source": "DS_stm32c031c4.pdf",
+        "expected_page": 9,
+        "evidence": [
+            {
+                "filename": "DS_stm32c031c4.pdf",
+                "page_number": 9,
+                "acceptable_pages": [
+                    9
+                ],
+                "text": "_F4 _F6 _G4 _G6 _K4 _K6 _C4 _C6 Flash memory (Kbyte) 16 32 16 32 16 32 16 32"
+            }
+        ]
+    },
+    {
+        "id": "Q015",
+        "question": "Which pin pairs are used by the STM32C031 system-memory bootloader for USART and I2C reprogramming?",
+        "expected_answer": "USART: PA9/PA10; I2C: PB6/PB7.",
+        "language": "en",
+        "category": "functional",
+        "answerable": true,
+        "expected_source": "DS_stm32c031c4.pdf",
+        "expected_page": 13,
+        "evidence": [
+            {
+                "filename": "DS_stm32c031c4.pdf",
+                "page_number": 13,
+                "acceptable_pages": [
+                    13
+                ],
+                "text": "USART on pins PA9/PA10 • I2C-bus on pins PB6/PB7"
+            }
+        ]
+    },
+    {
+        "id": "Q016",
+        "question": "STM32C031 TIM3 sayacının çözünürlüğü ve bağımsız kanal sayısı nedir?",
+        "expected_answer": "16 bit sayaç ve dört bağımsız kanal.",
+        "language": "tr",
+        "category": "functional",
+        "answerable": true,
+        "expected_source": "DS_stm32c031c4.pdf",
+        "expected_page": 22,
+        "evidence": [
+            {
+                "filename": "DS_stm32c031c4.pdf",
+                "page_number": 22,
+                "acceptable_pages": [
+                    22
+                ],
+                "text": "16-bit auto-reload up/downcounter and 16-bit prescaler. It has four independent channels"
+            }
+        ]
+    },
+    {
+        "id": "Q017",
+        "question": "Which accelerometer has the higher specified maximum operating temperature, ADXL314 or ADXL375, and by how much?",
+        "expected_answer": "ADXL314: +125 °C; ADXL375: +85 °C. ADXL314 is 40 °C higher.",
+        "language": "en",
+        "category": "multi_document",
+        "answerable": true,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": [
+            {
+                "filename": "adxl314.pdf",
+                "page_number": 1,
+                "acceptable_pages": [
+                    1,
+                    4
+                ],
+                "text": "Wide temperature range: −40 to +125°C"
+            },
+            {
+                "filename": "adxl375.pdf",
+                "page_number": 1,
+                "acceptable_pages": [
+                    1,
+                    3
+                ],
+                "text": "Wide temperature range: −40°C to +85°C"
+            }
+        ]
+    },
+    {
+        "id": "Q018",
+        "question": "ADXL314 ve ADXL375 sensörlerinin DEVID yazmaç değeri nedir? Bu değerler aynı mı?",
+        "expected_answer": "Her iki sensörün DEVID değeri de 0xE5; değerler aynıdır.",
+        "language": "tr",
+        "category": "multi_document",
+        "answerable": true,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": [
+            {
+                "filename": "adxl314.pdf",
+                "page_number": 19,
+                "acceptable_pages": [
+                    19
+                ],
+                "text": "The DEVID register holds a fixed device ID code of 0xE5."
+            },
+            {
+                "filename": "adxl375.pdf",
+                "page_number": 21,
+                "acceptable_pages": [
+                    21
+                ],
+                "text": "The read-only DEVID register holds the fixed device ID code of 0xE5"
+            }
+        ]
+    },
+    {
+        "id": "Q019",
+        "question": "Compare the SRAM capacities of STM32C011 and STM32C031. How many times as much SRAM does the larger model have?",
+        "expected_answer": "STM32C011: 6 KB; STM32C031: 12 KB. The STM32C031 has twice as much SRAM.",
+        "language": "en",
+        "category": "multi_document",
+        "answerable": true,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": [
+            {
+                "filename": "DS_stm32c011d6.pdf",
+                "page_number": 12,
+                "acceptable_pages": [
+                    1,
+                    9,
+                    10,
+                    12
+                ],
+                "text": "6 Kbytes of embedded SRAM with parity"
+            },
+            {
+                "filename": "DS_stm32c031c4.pdf",
+                "page_number": 13,
+                "acceptable_pages": [
+                    1,
+                    9,
+                    11,
+                    13
+                ],
+                "text": "12 Kbytes of embedded SRAM with parity"
+            }
+        ]
+    },
+    {
+        "id": "Q020",
+        "question": "STM32C011D6 ve STM32C031C4 modellerinin flash bellek kapasitelerini karşılaştırın. Hangisi daha fazla flash belleğe sahiptir?",
+        "expected_answer": "STM32C011D6: 32 KB; STM32C031C4: 16 KB. STM32C011D6 daha fazla flash belleğe sahiptir.",
+        "language": "tr",
+        "category": "multi_document",
+        "answerable": true,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": [
+            {
+                "filename": "DS_stm32c011d6.pdf",
+                "page_number": 9,
+                "acceptable_pages": [
+                    9
+                ],
+                "text": "_J4 _J6 _D6 _F4 _F6 Flash memory (Kbyte) 16 32 32 16 32"
+            },
+            {
+                "filename": "DS_stm32c031c4.pdf",
+                "page_number": 9,
+                "acceptable_pages": [
+                    9
+                ],
+                "text": "_F4 _F6 _G4 _G6 _K4 _K6 _C4 _C6 Flash memory (Kbyte) 16 32 16 32 16 32 16 32"
+            }
+        ]
+    },
+    {
+        "id": "Q021",
+        "question": "What is the current retail price in USD for one ADXL314 according to the supplied documents?",
+        "expected_answer": "The current retail price is not provided in the supplied documents.",
+        "language": "en",
+        "category": "unanswerable",
+        "answerable": false,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": []
+    },
+    {
+        "id": "Q022",
+        "question": "ADXL375 sensörünün belirli bir fiziksel numunesinin fabrika kalibrasyon sertifikası numarası nedir?",
+        "expected_answer": "Belirli bir numuneye ait kalibrasyon sertifikası numarası sağlanan belgelerde belirtilmemiştir.",
+        "language": "tr",
+        "category": "unanswerable",
+        "answerable": false,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": []
+    },
+    {
+        "id": "Q023",
+        "question": "What is the current distributor delivery lead time in business days for the STM32C031C4?",
+        "expected_answer": "The current delivery lead time is not provided in the supplied documents.",
+        "language": "en",
+        "category": "unanswerable",
+        "answerable": false,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": []
+    },
+    {
+        "id": "Q024",
+        "question": "Sistemde kullanılan belirli STM32C011D6 mikrodenetleyicisine yüklü kullanıcı uygulamasının firmware sürümü nedir?",
+        "expected_answer": "Belirli cihaza yüklenmiş kullanıcı uygulamasının firmware sürümü sağlanan belgelerde belirtilmemiştir.",
+        "language": "tr",
+        "category": "unanswerable",
+        "answerable": false,
+        "expected_source": null,
+        "expected_page": null,
+        "evidence": []
+    }
+]
