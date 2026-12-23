@@ -143,7 +143,7 @@ kurulumu gerekli değildir.
 ### 1. Repository'yi clone edin
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/emresanal/AIML_HW.git
 cd AIML_HW
 ```
 

@@ -356,3 +356,12 @@ Testler
 - Uygulamanın temel özelliklerini, teknik kararları, test sonuçlarını ve bilinen sınırlamalarını gösteren 3-5 dakikalık demo videosunun hazırlanması.
 - Repository içeriğinin ve credential güvenliğinin son kez kontrol edilmesi.
 - GitHub repository'nin public hale getirilmesi ve case study submission işleminin tamamlanması.
+
+### Teslim Öncesi Son Doğrulamalar
+- README.md tamamlandı.
+- Yeni bir Python environment üzerinde temiz kurulum doğrulandı.
+- Otomatik testlerin tamamı başarılı oldu (27/27).
+- Demo videosu hazırlanarak README.md içerisine bağlantısı eklendi.
+- Repository public hale getirildi.
+- Repository ve demo videosunun harici erişilebilirliği doğrulandı.
+- Proje teslimata hazır hale getirildi.
