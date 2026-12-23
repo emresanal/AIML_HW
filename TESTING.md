@@ -427,3 +427,18 @@ Retrieval ve LLM evaluation script'leri üretim pipeline'ındaki answer_question
 
 Native PDF, görüntü OCR, scanned PDF fallback, ingestion, semantik retrieval, opsiyonel reranking ve LLM generation akışları prototip seviyesinde doğrulandı. Son otomatik çalıştırmada 27 testin tamamı başarılı oldu. Parametrik deneyler sayfa bazlı retrieval performansı ile uçtan uca cevap doğruluğunun farklı davranabileceğini gösterdi. Balanced konfigürasyon bu veri setinde cevap kalitesi ve lokal kaynak maliyeti açısından tercih edildi. Teknik sınırlamalar ve hatalı cevap örnekleri gizlenmeden raporlanmıştır.
 
+## Clean Installation Test — 23.12.2026
+
+Repository ayrı bir dizine clone edilerek yeni bir Python 3.12
+environment içerisinde kurulum gerçekleştirildi.
+
+- requirements.txt üzerinden dependency kurulumu: PASS
+- .env.example üzerinden API key konfigürasyonu: PASS
+- Streamlit uygulamasının başlatılması: PASS
+- PDF dokümanı yükleme ve işleme: PASS
+- LLM üzerinden kaynak referanslı cevap üretimi: PASS
+- Otomatik test suite: 27/27 PASS
+
+Kurulum sırasında mevcut kullanıcı seviyesindeki model cache'leri
+kullanılmış olabileceğinden tamamen modelsiz bir sistemde ilk
+model indirme süreci ayrıca doğrulanmamıştır.
