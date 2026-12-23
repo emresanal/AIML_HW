@@ -34,19 +34,25 @@ mimarisi ile geliştirilmiştir.
 
 ### Document Ingestion Pipeline
 
-​```mermaid
+```mermaid
 flowchart LR
-    A[Document Upload] --> B[Document Storage]
-    B --> C[PDF / Image Parser]
-    C --> D[Text Extraction / OCR]
-    D --> E[Chunking]
-    E --> F[Embedding Generation]
-    F --> G[Local Index]
-​```
+    A["Document Upload"] --> B["Document Storage"]
+    B --> C{"File Type"}
+    C -->|PDF| D["PDF Parser"]
+    C -->|Image| E["Image Parser"]
+    D --> F{"Native Text Available?"}
+    F -->|Yes| G["Extracted Text"]
+    F -->|No| H["OCR"]
+    E --> H
+    H --> G
+    G --> I["Chunking"]
+    I --> J["Embedding Generation"]
+    J --> K["Local Index"]
+```
 
 ### Question Answering Pipeline
 
-​```mermaid
+```mermaid
 flowchart LR
     A[User Question] --> B[Query Embedding]
     B --> C[Similarity Search]
@@ -57,7 +63,7 @@ flowchart LR
     E --> F
     F --> G[Groq LLM API]
     G --> H[Answer and Citations]
-​```
+```
 
 ## Kullanılan Teknolojiler
 
@@ -78,7 +84,7 @@ flowchart LR
 
 ## Proje Yapısı
 
-​```text
+```text
 AIML_HW/
 ├── main.py
 ├── requirements.txt
@@ -113,7 +119,7 @@ AIML_HW/
 └── tests/
     ├── fixtures/
     └── test_unit.py
-​```
+```
 
 `data/` altındaki runtime klasörleri uygulama tarafından ihtiyaç
 duyulduğunda oluşturulur.
@@ -132,33 +138,33 @@ kurulumu gerekli değildir.
 
 ### 1. Repository'yi clone edin
 
-​```bash
+```bash
 git clone <REPOSITORY_URL>
 cd AIML_HW
-​```
+```
 
 ### 2. Virtual environment oluşturun
 
 Windows PowerShell:
 
-​```powershell
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-​```
+```
 
 Linux / macOS:
 
-​```bash
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-​```
+```
 
 ### 3. Gerekli kütüphaneleri yükleyin
 
-​```bash
+```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-​```
+```
 
 ### 4. API key konfigürasyonu
 
@@ -168,21 +174,21 @@ https://console.groq.com/
 
 Windows PowerShell:
 
-​```powershell
+```powershell
 Copy-Item .env.example .env
-​```
+```
 
 Linux / macOS:
 
-​```bash
+```bash
 cp .env.example .env
-​```
+```
 
 Oluşturulan `.env` dosyasını düzenleyin:
 
-​```env
+```env
 GROQ_API_KEY=your_api_key_here
-​```
+```
 
 API key kaynak kod içerisinde tutulmamalı veya GitHub üzerinden
 paylaşılmamalıdır.
@@ -191,9 +197,9 @@ paylaşılmamalıdır.
 
 Projenin kök dizininde:
 
-​```bash
+```bash
 python -m streamlit run main.py
-​```
+```
 
 Uygulamaya varsayılan olarak aşağıdaki adres üzerinden erişilebilir:
 
@@ -257,15 +263,15 @@ akıştan kaldırması nedeniyle tercih edilmiştir.
 
 ### Otomatik Testler
 
-​```bash
+```bash
 python -m pytest -v -s
-​```
+```
 
 Son test sonucu:
 
-​```text
+```text
 27 passed, 7 warnings in 41.46s
-​```
+```
 
 ### OCR Testleri
 
