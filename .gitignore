@@ -46,3 +46,7 @@ Thumbs.db
 !tests/fixtures/*.jpg
 !tests/fixtures/*.jpeg
 !tests/fixtures/*.png
+
+# Documentation images
+!docs/images/*.png
+!docs/images/*.jpg
