@@ -12,6 +12,10 @@ ve kaynak referansları içeren cevaplar almasına olanak sağlar.
 Proje, harici bir RAG framework'ü kullanılmadan, modüler Python
 mimarisi ile geliştirilmiştir.
 
+## Uygulama Arayüzü
+
+![Document Analysis & QA Interface](docs/images/app_demo.png)
+
 ## Özellikler
 
 - Streamlit tabanlı web arayüzü.
@@ -26,9 +30,7 @@ mimarisi ile geliştirilmiştir.
 - Lokal ve kalıcı doküman index'i.
 - Doküman koleksiyonunun temizlenmesi.
 
-## Uygulama Arayüzü
 
-![Document Analysis & QA Interface](docs/images/app_demo.png)
 
 ## Sistem Mimarisi
 
