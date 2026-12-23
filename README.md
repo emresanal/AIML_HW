@@ -152,6 +152,16 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
+Anaconda / Miniconda alternatifi:
+
+```powershell
+conda create -n aiml_hw python=3.12 -y
+conda activate aiml_hw
+```
+
+Temiz kurulum doğrulaması Windows 11 üzerinde yeni bir Conda
+environment kullanılarak gerçekleştirilmiştir.
+
 Linux / macOS:
 
 ```bash
