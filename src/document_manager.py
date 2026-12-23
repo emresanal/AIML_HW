@@ -60,5 +60,5 @@ def delete_all_documents() -> None:
     for directory in directories:
         if directory.exists():
             for file_path in directory.iterdir():
-                if file_path.is_file():
+                if file_path.is_file() and file_path.name != ".gitkeep":
                     file_path.unlink()

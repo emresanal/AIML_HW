@@ -27,6 +27,9 @@ def embed_chunks(chunks: list[dict]) -> np.ndarray:
 def embed_query(query: str) -> np.ndarray:
     text = "query: " + query
 
-    embedding = model.encode(text, normalize_embeddings = True)
+    embedding = get_model().encode(
+        text,
+        normalize_embeddings=True
+    )
 
     return embedding

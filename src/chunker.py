@@ -7,6 +7,12 @@ def chunk_document(
     overlap: int = config.CHUNK_OVERLAP
 ) -> list[dict]:
 
+    if chunk_size <= 0:
+        raise ValueError("Chunk size must be positive.")
+
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("Overlap must be between 0 and chunk_size - 1.")
+
     chunks = []
     
     for page in document["pages"]:

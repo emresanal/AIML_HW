@@ -28,10 +28,6 @@ def answer_question(
         else top_k
     )
 
-    chunks, embeddings = retriever.load_index()
-
-    candidate_count = max(10, top_k) if use_reranking else top_k
-
     results = retriever.retrieve(
         question,
         chunks,
