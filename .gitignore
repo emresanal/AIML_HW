@@ -38,9 +38,11 @@ Thumbs.db
 # Files
 *.png
 *.jpg
+*.jpeg
 *.pdf
 
 # Test fixtures
 !tests/fixtures/*.pdf
 !tests/fixtures/*.jpg
-
+!tests/fixtures/*.jpeg
+!tests/fixtures/*.png
