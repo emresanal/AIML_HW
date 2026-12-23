@@ -158,49 +158,201 @@ Testler
 
 
 
-## 21 - 22.12.2026 Pazartesi Salı Validation ve Prompt Engineering
+## 21 - 22.12.2026 Pazartesi ve Salı — OCR, Validation ve Parametrik Optimizasyon
 
 ### Yapılan Geliştirmeler
-####System Prompt Refinement
-- Dil gereksinimlerinin daha açık şekilde tanımlanması.
-- Türkçe ve İngilizce cevap dili için örneklerin eklenmesi.
-- Grounding, citation ve response style talimatlarının ayrı bölümlere ayrılması.
-- Retrieval parametreleri sabit tutularak prompt değişikliğinin test edilmesi.
 
-####Reranking Ablation Study
-- Aynı Türkçe CV üzerinden dört ilişkili Türkçe ve İngilizce soru oluşturulması.
-- Baseline retrieval ile cross-encoder reranking sonuçlarının karşılaştırılması.
-- Doğru bilginin bulunduğu sayfanın sıralamasının incelenmesi.
-- Reranking'in Türkçe sorularda sınırlı bir iyileşme sağladığının gözlemlenmesi.
-- İngilizce sorularda sıralama iyileşmesi gözlemlenmemesi.
+#### OCR Entegrasyonu
+- Geçici olarak stub şeklinde bırakılan OCR modülünün EasyOCR kullanılarak implementasyonu tamamlandı.
+- Türkçe ve İngilizce metin çıkarımı desteklendi.
+- Scanned PDF'lerin 300 DPI çözünürlükte rasterize edilerek OCR modülüne aktarılması sağlandı.
+- PNG ve JPEG formatlarının image_parser.py üzerinden işlenmesi sağlandı.
+- OCR modelinin yalnızca ihtiyaç duyulduğunda yüklenmesi amacıyla lazy initialization implementasyonu yapıldı.
+- Türkçe ve İngilizce örnek görüntüler üzerinden metin çıkarımı ve işlem süresi testleri gerçekleştirildi.
 
-- Feature freeze kararı alınması.
+#### Pipeline Refactoring
+- main.py içerisinde bulunan doküman işleme adımları ingestion.py modülüne taşındı.
+- Dosya kaydetme, parsing, chunking ve embedding generation işlemleri tek bir ingestion pipeline altında birleştirildi.
+- Streamlit arayüzünde uzun süren işlemler sırasında spinner gösterilmesi sağlandı.
+- Kullanıcının yüklediği dokümanları ve ilişkili runtime verilerini temizleyebilmesi için Delete All Documents fonksiyonu eklendi.
+- Yanlışlıkla doküman silinmesini önlemek amacıyla kullanıcı onay mekanizması eklendi.
+- Değiştirilebilir sistem parametreleri config.py altında toplandı.
+
+#### Cross-Encoder Reranking
+- Baseline semantic retrieval performansını iyileştirmek amacıyla cross-encoder tabanlı reranking modülü oluşturuldu.
+- Multilingual mMARCO MiniLM cross-encoder modeli tercih edildi.
+- Retriever tarafından döndürülen aday chunk'ların soru ile birlikte değerlendirilerek yeniden sıralanması sağlandı.
+- Orijinal similarity score ve reranking score birbirinden bağımsız olarak korundu.
+- Reranking modelinde lazy initialization kullanıldı.
+- Reranking'in opsiyonel olarak açılıp kapatılabilmesi sağlandı.
+- Streamlit sidebar üzerinden Top-K, reranking ve reranking candidate sayısının değiştirilebilmesi sağlandı.
+
+#### System Prompt Refinement
+- Dil gereksinimleri daha açık şekilde tanımlandı.
+- Türkçe ve İngilizce cevap dili için örnekler eklendi.
+- Grounding, citation ve response style talimatları ayrı bölümlere ayrıldı.
+- Retrieval parametreleri sabit tutularak prompt değişiklikleri test edildi.
+- Modelin kaynak belgenin dilinden bağımsız olarak kullanıcının sorusunun dilinde cevap vermesi hedeflendi.
+
+#### İlk Reranking Ablation Study
+- Aynı Türkçe CV üzerinden dört ilişkili Türkçe ve İngilizce soru oluşturuldu.
+- Baseline retrieval ile cross-encoder reranking sonuçları karşılaştırıldı.
+- Doğru bilginin bulunduğu sayfanın sıralaması incelendi.
+- Reranking'in Türkçe sorularda sınırlı iyileşme sağladığı gözlemlendi.
+- Bu küçük test setindeki İngilizce sorularda sıralama iyileşmesi gözlemlenmedi.
+
+#### Retrieval Evaluation
+- Sistemin daha karmaşık ve birbirine benzeyen teknik dokümanlar üzerinde değerlendirilebilmesi amacıyla dört datasheet seçildi:
+    - ADXL314
+    - ADXL375
+    - STM32C011D6
+    - STM32C031C4
+- Türkçe ve İngilizce toplam 24 sorudan oluşan bir evaluation dataset oluşturuldu.
+- Sorulara beklenen cevaplar, kaynak dokümanlar ve kabul edilebilir sayfa numaraları eklendi.
+- Retrieval değerlendirmesi için 16 adet tek kaynaklı soru kullanıldı.
+- evaluation/evaluate.py script'i oluşturuldu.
+- Hit@K, Mean Reciprocal Rank (MRR) ve retrieval latency metrikleri kullanıldı.
+- Beş farklı chunk size ve overlap kombinasyonu, üç farklı Top-K değeri ve reranking açık/kapalı durumları test edildi.
+- Toplam 30 konfigürasyon üzerinden 480 retrieval sorgusu çalıştırıldı.
+- Deney sonuçları CSV formatında saklandı.
+
+#### Reranking Candidate Sweep
+- İlk retrieval deneyinde en yüksek Hit@K değerini veren konfigürasyon sabit tutuldu.
+- Reranking candidate sayısı 5, 10, 15, 20 ve 30 olarak değiştirilerek test edildi.
+- Toplam 80 ek retrieval sorgusu çalıştırıldı.
+- Candidate hit, final hit, MRR ve latency değerleri karşılaştırıldı.
+- Reranking candidate sayısının artırılmasının her zaman retrieval başarısını iyileştirmediği gözlemlendi.
+
+#### End-to-End LLM Evaluation
+- evaluation/evaluate_llm.py oluşturuldu.
+- Retrieval performansındaki değişimlerin nihai LLM cevap kalitesine etkisi incelendi.
+- Üç farklı konfigürasyon değerlendirildi:
+    - Baseline: Chunk size 300, overlap 50, Top-K 3, reranking OFF.
+    - Optimized: Chunk size 50, overlap 8, Top-K 5, reranking ON.
+    - Balanced: Chunk size 100, overlap 17, Top-K 5, reranking OFF.
+- 24 sorunun tamamı üç konfigürasyonda çalıştırılarak toplam 72 LLM sorgusu gerçekleştirildi.
+- Cevap doğruluğu, cevap dili, kaynak desteği ve işlem süreleri incelendi.
+- Ham LLM cevapları ve gönderilen context'ler CSV formatında saklandı.
+- Parametrik değerlendirme aşamasının sonunda toplam 632 deneysel sorguya ulaşıldı.
+
+#### Final Configuration
+- Deney sonuçlarına göre balanced konfigürasyon varsayılan sistem konfigürasyonu olarak seçildi.
+- Reranking özelliği opsiyonel olarak korundu.
+- Ana feature geliştirme aşaması tamamlanarak feature freeze kararı alındı.
 
 ### Teknik Kararlar ve Gerekçeleri
-- ...
+- OCR için Türkçe ve İngilizce desteği sağlayan, Python üzerinden kullanılabilen EasyOCR tercih edildi.
+- Model yükleme maliyetlerini azaltmak ve uygulamanın başlangıç süresini iyileştirmek amacıyla OCR, embedding ve reranking modellerinde lazy initialization yaklaşımı tercih edildi.
+- Embedding tabanlı retrieval'ın semantik olarak birbirine yakın teknik bilgileri her zaman doğru sıralayamaması nedeniyle cross-encoder reranking değerlendirildi.
+- Reranking'in lokal işlem maliyetini artırması nedeniyle bütün chunk'lar yerine yalnızca retrieval sonucunda belirlenen adaylar üzerinde uygulanmasına karar verildi.
+- pgvector gibi harici vector database alternatifleri değerlendirildi. Ancak mevcut veri ölçeği, geliştirme süresi ve ek servis bağımlılıkları göz önünde bulundurularak NumPy tabanlı lokal index yaklaşımı korundu.
+- Evaluation için birbirine benzeyen sensör ve mikrodenetleyici datasheet'leri seçildi. Böylece benzer register isimleri ve farklı ürün varyantları arasındaki ayrımın sistem tarafından ne ölçüde yapılabildiğinin incelenmesi amaçlandı.
+- Retrieval başarısının yalnızca doğru dokümanın bulunması üzerinden değil, doğru sayfanın hangi sırada bulunduğu üzerinden de değerlendirilmesi amacıyla Hit@K ve MRR metrikleri kullanıldı.
+- Retrieval başarısının doğrudan LLM cevap doğruluğunu temsil etmediği gözlemlendi. Bu nedenle ayrı bir end-to-end evaluation aşaması gerçekleştirildi.
+- Parametrik performans testleri aynı kişisel bilgisayar üzerinde gerçekleştirilerek donanım kaynaklı değişkenliğin azaltılması amaçlandı.
+- Balanced konfigürasyon, test setinde en yüksek cevap doğruluğunu sağlaması ve varsayılan akışta cross-encoder inference gerektirmemesi nedeniyle tercih edildi.
+- Reranking açık olduğunda 10 aday kullanılması, retrieval başarısı ve işlem süresi arasındaki trade-off göz önünde bulundurularak seçildi.
 
 ### Karşılaşılan Problemler ve Çözümleri
-- İngilizce sorulara zaman zaman Türkçe cevap verilmesi.
-- Bazı cevaplarda dosya adı yerine yalnızca sayfa numarası gösterilmesi.
-- Benzer anlamdaki sorulara çelişkili cevaplar üretilmesi.
-- Follow-up soruların conversation history bulunmaması nedeniyle anlaşılamaması.
+- İkinci geliştirme bilgisayarında Hugging Face üzerinden embedding modeli yüklenirken HTTP 429 Too Many Requests hatası alındı. Model dosyalarının local cache içerisinde bulunmaması nedeniyle offline yükleme denemesi de başarısız oldu. Geliştirmeye OCR modülü üzerinden devam edilerek zaman kaybı azaltıldı. Sonraki çalışmalarda model yükleme başarılı şekilde gerçekleştirildi.
+- PyMuPDF dönüş tipleri nedeniyle Pylance tarafından bazı static type checking uyarıları üretildi. Parser kodundaki ilgili veri tipi ve sayfa numarası işlemleri gözden geçirildi.
+- EasyOCR'ın CPU üzerinde çalıştırılması nedeniyle ilk model yükleme ve extraction işlemlerinin görece uzun sürdüğü gözlemlendi. Lazy initialization ile modelin gereksiz yere tekrar yüklenmesi önlendi.
+- OCR çıktılarında noktalama, karakter tanıma ve metin okuma sırası hataları gözlemlendi. Mevcut prototip kapsamı içerisinde kabul edilebilir bulunan bu hatalar sınırlama olarak kaydedildi.
+- İngilizce sorulara zaman zaman Türkçe cevap verilmesi system prompt talimatları daha açık hale getirilerek giderilmeye çalışıldı. Sonraki 72 LLM değerlendirmesinde cevap dili uyuşmazlığı gözlemlenmedi.
+- Bazı cevaplarda dosya adı yerine yalnızca sayfa numarası gösterildiği gözlemlendi. Citation gereksinimleri system prompt içerisinde daha açık belirtildi.
+- Benzer anlamdaki sorulara zaman zaman farklı veya çelişkili cevaplar üretildiği gözlemlendi.
+- Follow-up soruların conversation history LLM'e aktarılmadığı için anlaşılamadığı tespit edildi. Bu özellik mevcut proje kapsamı dışında bırakıldı.
+- Küçük chunk size değerlerinin retrieval performansını iyileştirebildiği ancak chunk sınırlarında bağlam kaybına neden olabildiği gözlemlendi.
+- Teknik tabloların ve birbirine benzeyen ürün varyantlarının yorumlanması sırasında yanlış cevaplar üretilebildiği tespit edildi. Layout-aware parsing ve daha gelişmiş tablo işleme teknikleri sonraki geliştirme alanları olarak değerlendirildi.
 
 ### Sonraki Adımlar
-- ...
+- Otomatik unit ve integration testlerinin tamamlanması.
+- Nihai konfigürasyon ile manuel regression testlerinin gerçekleştirilmesi.
+- Tespit edilen hataların giderilmesi.
+- Test raporu ve proje dokümantasyonunun hazırlanması.
 
 
-
-
-## 18.12.2026
+## 23.12.2026 Çarşamba — Yazılım Doğrulama ve Dokümantasyon
 
 ### Yapılan Geliştirmeler
-- ...
+
+#### Automated Testing
+- Pytest kullanılarak tests/test_unit.py altında otomatik test suite oluşturuldu.
+- Testlerin gerçek runtime verilerinden bağımsız ve tekrarlanabilir olması amacıyla tmp_path ve monkeypatch fixture'ları kullanıldı.
+- Binary, JSON ve NumPy dosyalarının kaydetme ve okuma bütünlüğü doğrulandı.
+- Delete All Documents fonksiyonu geçici test dizinleri üzerinden doğrulandı.
+- Chunking algoritmasının chunk size, overlap, metadata ve boş metin davranışları test edildi.
+- Geçersiz chunking parametreleri için parametrik testler oluşturuldu.
+- Native PDF, image OCR ve scanned PDF OCR fallback senaryoları test edildi.
+- Embedding boyutları ve L2 normalization doğrulandı.
+- Retriever sıralaması, similarity score hesaplaması, Top-K ve boş index davranışları test edildi.
+- Chunk ve embedding dosyalarının uyuşmaması durumunda exception üretildiği doğrulandı.
+- Mock cross-encoder kullanılarak reranking algoritmasının sıralama davranışı test edildi.
+- Context construction ve RAG pipeline entegrasyonu mock bileşenler kullanılarak doğrulandı.
+- Boş doküman index'i durumunda gereksiz LLM API çağrısı yapılmadığı doğrulandı.
+- Toplam 27 otomatik testin tamamı başarıyla geçti.
+- Son test çalıştırması 41,46 saniyede tamamlandı.
+
+#### Bug Fixes
+- Chunking fonksiyonunda geçersiz chunk size ve overlap değerlerinin sessizce hatalı sonuç üretebildiği tespit edildi.
+- Chunking parametreleri için input validation eklendi.
+- embed_query() fonksiyonunun model initialize edilmeden çağrılması durumunda hata oluşturabileceği tespit edildi.
+- Query embedding sırasında lazy initialization mekanizmasının doğru kullanılması sağlandı.
+- Yapılan düzeltme bağımsız bir Python process'i üzerinden doğrulandı.
+- RAG pipeline içerisinde index'in iki defa yüklenmesine neden olan tekrarlı kod kaldırıldı.
+- Reranking candidate parametresinin hardcoded bir değer tarafından ezilmesine neden olan hata giderildi.
+- Pipeline düzeltmeleri mock tabanlı otomatik testlerle doğrulandı.
+
+#### Manual Regression Testing
+- Native PDF, PNG ve scanned PDF dosyalarının aynı anda yüklenmesi test edildi.
+- Üç farklı doküman formatından çıkarılan bilgilerin tek bir sorguda kullanılabildiği doğrulandı.
+- Teknik datasheet'ler üzerinden Türkçe ve İngilizce soru-cevap testleri gerçekleştirildi.
+- Reranking açık ve kapalı çalışma modları test edildi.
+- Önceden oluşturulmuş embedding index'inin tekrar kullanılabildiği doğrulandı.
+- Cevabı dokümanlarda bulunmayan sorular için sistemin bilgi eksikliğini belirttiği gözlemlendi.
+- Delete All Documents işlemi sonrasında eski dokümanlardan yeni cevap üretilmediği doğrulandı.
+- Eksik soru durumunda modelin kullanıcıdan açıklama istediği gözlemlendi.
+- Karmaşık teknik sorgularda cevap kalitesi sınırlamalarının devam ettiği kaydedildi.
+
+#### Documentation and Release Preparation
+- Parametrik deney sonuçları, otomatik test çıktıları ve manuel regression sonuçları TESTING.md içerisinde birleştirildi.
+- Deneysel bulgular ve nihai konfigürasyon seçiminin gerekçeleri dokümante edildi.
+- API key içermeyen .env.example dosyası oluşturuldu.
+- Git tarafından takip edilen dosyalar kontrol edildi.
+- Runtime data ve environment credential'larının repository tarafından takip edilmediği doğrulandı.
+- Test fixture'ları ve evaluation sonuçlarının repository içerisinde bulunduğu doğrulandı.
+- Kritik bir hata tespit edilmediği sürece yeni kod değişikliği yapılmaması amacıyla code freeze kararı alındı.
 
 ### Teknik Kararlar ve Gerekçeleri
-- ...
+- Yazılım doğrulaması ve model performansı değerlendirmesi birbirinden bağımsız ele alındı.
+- Deterministik algoritmik davranışların gerçek model inference gerektirmeden test edilebilmesi amacıyla mock ve monkeypatch kullanıldı.
+- Gerçek OCR ve embedding modellerinin çıktı davranışları ayrıca integration testleriyle doğrulandı.
+- OCR çıktısında küçük karakter ve noktalama farklılıklarının kabul edilebilmesi amacıyla SequenceMatcher tabanlı metin benzerliği ölçümü kullanıldı.
+- OCR fixture'ları için minimum %95 metin benzerliği kabul kriteri belirlendi.
+- Gerçek LLM API çağrıları otomatik pipeline testlerinden izole edilerek API kotasına ve ağ bağlantısına bağımlılık azaltıldı.
+- Parametrik değerlendirme sırasında kullanılmış olan test veri setinin aynı zamanda konfigürasyon seçiminde de kullanılması nedeniyle sonuçların bağımsız bir test setine doğrudan genellenemeyeceği raporda belirtildi.
+- Teslim öncesinde yeni feature geliştirmek yerine mevcut özelliklerin doğrulanması, dokümantasyon ve tekrarlanabilirliğe öncelik verilmesine karar verildi.
 
 ### Karşılaşılan Problemler ve Çözümleri
-- ...
+- Chunking input validation eksiklikleri giderildi.
+- Query embedding lazy initialization hatası giderildi.
+- RAG pipeline içerisindeki gereksiz index yükleme işlemi kaldırıldı.
+- Reranking candidate config parametresinin doğru şekilde kullanılması sağlandı.
+- Pytest çalıştırmalarında kullanılan üçüncü parti EasyOCR ve PyTorch kütüphanelerinden deprecation ve CPU memory optimization warning'leri alındı. Uyarılar testlerin çalışmasını engellemediğinden mevcut dependency kombinasyonu korundu.
+- Manuel regression sırasında bazı karmaşık teknik soruların cevaplanamadığı gözlemlendi. Bu durum sistemin bilinen sınırlamaları arasında kaydedildi.
+
+### Test Sonuçları
+- Otomatik testler: 27/27 PASS.
+- Toplam test süresi: 41,46 saniye.
+- PNG OCR metin benzerliği: %98,20.
+- Scanned PDF OCR metin benzerliği: %98,65.
+- Toplam parametrik değerlendirme sorgusu: 632.
+- Ayrıntılı deney sonuçları, metodoloji ve hata analizi TESTING.md içerisinde bulunmaktadır.
 
 ### Sonraki Adımlar
-- ...
+- README.md dosyasının tamamlanması.
+- Temiz bir Python environment üzerinden kurulum ve çalıştırma işlemlerinin doğrulanması.
+- requirements.txt ve kurulum talimatlarının son kez kontrol edilmesi.
+- Uygulamanın temel özelliklerini, teknik kararları, test sonuçlarını ve bilinen sınırlamalarını gösteren 3-5 dakikalık demo videosunun hazırlanması.
+- Repository içeriğinin ve credential güvenliğinin son kez kontrol edilmesi.
+- GitHub repository'nin public hale getirilmesi ve case study submission işleminin tamamlanması.
