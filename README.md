@@ -12,6 +12,8 @@ ve kaynak referansları içeren cevaplar almasına olanak sağlar.
 Proje, harici bir RAG framework'ü kullanılmadan, modüler Python
 mimarisi ile geliştirilmiştir.
 
+[YouTube – Proje Demo](https://youtu.be/MOQVR1uaNP8)
+
 ## Uygulama Arayüzü
 
 ![Document Analysis & QA Interface](docs/images/app_demo.png)
